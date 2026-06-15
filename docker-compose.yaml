@@ -1,0 +1,27 @@
+services:
+  xseek_uie: # 自定义服务名称
+    image: zhihua/xseek_uie:1111 # 使用的镜像
+    container_name: xseek_uie_1111  # 自定义容器名称
+    restart: always  # 容器崩溃时自动重启
+    runtime: nvidia  # 启用 NVIDIA GPU 支持
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all  # 使用所有 GPU，如需指定 GPU 可改为 "0,1" 等
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility  # 启用计算和工具能力
+      #- DEBUG_MODE=True  # 调试模式会保存原始和中间图像
+    ports:
+      - "5672:5000"  # 端口映射
+    volumes:
+      - ./:/app  # 数据卷挂载
+    command: sh -c "chmod +x /app/server.sh && /app/server.sh"  # 容器启动时执行的命令
+#   command: sh -c "pip install langchain-core langchain-openai langgraph && chmod +x /app/server.sh && /app/server.sh"  # 容器启动时执行的命令
+
+### 启动
+# docker-compose up -d
+### 重启
+# docker-compose restart
+### 停止
+# docker-compose down
+### 更新配置
+# docker-compose down && docker-compose up -d
+### 查看日志
+# docker-compose logs -f --tail 100 gdie_uie

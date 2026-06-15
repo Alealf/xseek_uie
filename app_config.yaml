@@ -1,0 +1,51 @@
+# 服务启动方式
+env: "flask"  # 可选: grpc, flask, both
+enable_debug: false  # 是否开启 debug 模式
+# 服务项目配置
+service:
+  host: 0.0.0.0
+  port: 5000
+  max_workers: 10
+  timeout: 600
+  debug: false
+  # flask 配置
+  threaded: true
+  use_reloader: false
+  # grpc 配置
+  max_send_message_length: 20 * 1024 * 1024
+  max_receive_message_length: 20 * 1024 * 1024
+  # ocr 配置
+  ocr_service_host: 127.0.0.1
+  ocr_service_port: 30011
+
+info:
+  save_days: "30 days"
+
+model_config:
+#  Qwen3-4B-Instruct-2507:
+#    model_id: "/home/zhihua/PycharmProjects/gdie_qwen/Qwen/Qwen3-4B-Instruct-2507"  # 本地模型文件夹路径
+#    dtype: "float32"  # 本地模型可能不支持float16，使用float32兼容
+#    description: "Qwen本地模型"
+#    max_new_tokens: 512
+
+model: 'Qwen3-4B-Instruct-2507'
+
+qwen_config:
+  OPENAI_API_KEY: "gpustack_ef6a971617c079f2_a12df505b91e3c298d828a613c3cc628"
+  OPENAI_API_BASE: "http://192.168.110.103/v1"
+  MODEL_NAME: "qwen3-instruct-2507"
+
+
+file:
+  max_file_size: 52428800  # 50MB
+  supported_extensions: {
+      'png', 'jpg', 'jpeg', 'pdf', 'doc', 'docx',
+      'html', 'xls', 'xlsx', 'csv', 'txt'
+  }
+  supported_mimetypes: {
+      'image/png', 'image/jpeg', 'application/pdf',
+      'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'text/html', 'application/vnd.ms-excel',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'text/csv', 'text/plain'
+  }

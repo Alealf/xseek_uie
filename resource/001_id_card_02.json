@@ -1,0 +1,14 @@
+{
+  "category_name": "001_id_card_02",
+  "schema": [
+    {
+      "keyword": "签发机关",
+      "description": "签发机关名称，通常为公安机关全称，如'XX市公安局XX分局'"
+    },
+    {
+      "keyword": "有效期限",
+      "description": "有效期限，格式为'YYYY-MM-DD至YYYY-MM-DD'，位于签发机关下方，包含起始和截止日期"
+    }
+  ],
+  "prompts": "请从身份证副页文本中提取以下信息：\n签发机关：提取公安机关全称\n有效期限：提取格式为'YYYY-MM-DD至YYYY-MM-DD'的日期范围\n请输出JSON格式：{'签发机关': '', '有效期限': ''}"
+}

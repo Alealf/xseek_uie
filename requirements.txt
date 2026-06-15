@@ -1,0 +1,15 @@
+# 基础环境
+flask==3.1.2
+aistudio-sdk==0.2.6
+loguru==0.7.3
+beautifulsoup4~=4.13.5
+minio~=7.2.16
+accelerate~=1.10.1
+# transformers框架
+transformers~=4.57.1
+# LangChain + OpenAI 接口
+langchain
+langchain-core
+langchain-openai
+# LangGraph（状态图）
+langgraph
